@@ -6,7 +6,7 @@ function setDev(d){DEV=d;document.body.classList.remove('dev-desktop','dev-table
 
  
  const touch=d!=='desktop'; 
- $('mhint').textContent=touch?'Допри ја кутијата за разговор за да продолжиш · Ликовите и ситуациите се измислени':'Space / Enter = продолжи · 1–3 = избор · Ликовите и ситуациите се измислени'; 
+ $('mhint').textContent=touch?'Допри ја кутијата за да продолжиш · Ликовите и ситуациите се измислени':'Space / Enter = продолжи · 1–3 = избор · Ликовите и ситуациите се измислени'; 
  document.querySelector('#dlg .more').textContent=touch?'▼ допри':'▼'; 
  if(LAST.length)showChars(LAST); 
 } 
