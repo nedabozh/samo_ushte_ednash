@@ -1,0 +1,98 @@
+/* devices.css — Прилагодување за лаптоп / таблет / телефон */
+/* ================= ПРИЛАГОДУВАЊЕ ЗА УРЕДИ ================= */
+#bg img{object-fit:cover;object-position:center}
+body.dev-tablet,body.dev-phone{display:block;overflow:hidden}
+body.dev-tablet #wrap,body.dev-phone #wrap{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto}
+body.dev-tablet #stage,body.dev-phone #stage{border-radius:0;box-shadow:none}
+body.dev-tablet #hud,body.dev-phone #hud{top:max(10px,env(safe-area-inset-top))}
+/* таблет */
+.dev-tablet #dlg{font-size:clamp(18px,2.5vw,26px);min-height:22%}
+.dev-tablet #choices{padding:0 8%}
+.dev-tablet #choices button{font-size:clamp(17px,2.4vw,24px);padding:8px 14px;max-width:760px}
+.dev-tablet .ch{height:56%;bottom:26%}
+.dev-tablet .pill{font-size:16px}
+.dev-tablet .opt,.dev-tablet .btn{min-height:52px;font-size:17px}
+.dev-tablet .card p{font-size:clamp(16px,2vw,20px)}
+.dev-tablet .slot{width:min(560px,70%)}
+.dev-tablet .ph{width:min(340px,46%)}
+/* телефон */
+.dev-phone #hud{left:8px;right:8px;gap:6px;flex-wrap:wrap}
+.dev-phone .pill{font-size:12px;border-width:9px;border-image-width:9px;padding:0 3px}
+.dev-phone #meter{gap:5px}
+.dev-phone #meter .segs i{width:7px;height:12px}
+.dev-phone #meter b{min-width:30px}
+.dev-phone #alvl{display:none}
+.dev-phone #chap{margin-left:0}
+.dev-phone .ch{height:auto;width:44vw;max-width:270px;bottom:34%}
+.dev-phone #dlg{left:3%;right:3%;bottom:max(2%,env(safe-area-inset-bottom));min-height:30%;font-size:17px;padding:8px 18px;border-width:12px;border-image-width:12px}
+.dev-phone #dlg .who{top:-30px;left:12px;font-size:14px}
+.dev-phone #dlg .q{width:22px;height:18px}
+.dev-phone #choices{padding:0 4% 8%;justify-content:flex-end;gap:10px}
+.dev-phone #choices button{font-size:16px;padding:6px 8px}
+.dev-phone .ov{padding:4%}
+.dev-phone .card{padding:2px 10px 8px;max-height:90%;overflow:auto;border-width:12px;border-image-width:12px}
+.dev-phone .card h3{font-size:19px}
+.dev-phone .card p,.dev-phone .fact p{font-size:15px}
+.dev-phone .fact{gap:10px}
+.dev-phone .fi{width:32px;height:32px}
+.dev-phone .slot{width:94%;padding:0 12px 12px}
+.dev-phone .lever{display:none}
+.dev-phone .sl-led b{font-size:12px}
+.dev-phone .sl-led span{font-size:7px}
+.dev-phone .spinbtn{width:84px;height:84px}
+.dev-phone .ph{width:76%}
+.dev-phone .nb{width:90%;padding:18px 14px 18px 52px;font-size:16px}
+.dev-phone #black p{font-size:19px}
+.dev-phone #title h2{font-size:24px}
+.dev-phone #toast{top:96px;right:8px}
+.dev-phone .tst{font-size:12px}
+.dev-phone .endcard .endt{font-size:24px}
+.dev-phone #setup{padding:16px 0}
+.dev-phone .menuwrap{height:auto;min-height:100%;justify-content:flex-start;padding:16px 0 24px}
+.dev-phone #setup h1{font-size:24px}
+.dev-phone .tag{font-size:15px;text-align:center;padding:0 16px}
+.dev-phone .msp{display:none}
+.dev-phone .panel{min-width:0;width:92%;padding:2px 10px 8px}
+.dev-phone .panel .row{gap:6px}
+.dev-phone .opt{font-size:14px;padding:2px 6px}
+.dev-phone #nm{width:90%}
+.dev-phone #setup .hint{padding:0 16px;text-align:center}
+.dev-tablet .msp{height:36%;bottom:3%}
+.dev-tablet .msp.l{left:2%}.dev-tablet .msp.r{right:2%}
+
+/* бел текст: SMS пораки и преодни екрани */
+.msg,.msg small,.msg.typing,.msg.me,.msg.note{color:#fff!important}
+.msg small{opacity:.85}
+#black,#black p{color:#fff!important}
+#meter #alvl{font-weight:900}
+
+/* телефон: темнозелена рамка + iMessage меурчиња (iOS dark) */
+#phone .ph{position:relative;z-index:0;border:7px solid #1f4d2e!important;border-image:none!important;border-radius:38px!important;background:#000!important;box-shadow:0 0 0 3px #0f2a18,8px 8px 0 rgba(0,0,0,.6)!important;padding:34px 12px 14px;gap:6px}
+#phone .ph:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:16px;border-radius:10px;background:#111}
+#phone .ph .hd{color:#fff;font:600 13px/1 -apple-system,"SF Pro Text","Nunito",sans-serif;margin-bottom:8px}
+#phone .msg{position:relative;border:none!important;border-radius:18px!important;padding:8px 13px;max-width:80%;font:500 15px/1.3 -apple-system,"SF Pro Text","Nunito",sans-serif;background:#26252a;align-self:flex-start;margin-left:6px}
+#phone .msg small{display:block;font-size:11px;font-weight:600;margin-bottom:2px}
+#phone .msg.me{background:#0a84ff;align-self:flex-end;margin:0 6px 0 0}
+#phone .msg:not(.note):not(.typing):before{content:"";position:absolute;bottom:0;left:-7px;width:20px;height:18px;background:#26252a;border-bottom-right-radius:16px 14px;z-index:-1}
+#phone .msg:not(.note):not(.typing):after{content:"";position:absolute;bottom:0;left:-10px;width:10px;height:18px;background:#000;border-bottom-right-radius:10px;z-index:-1}
+#phone .msg.me:before{left:auto;right:-7px;background:#0a84ff;border-bottom-right-radius:0;border-bottom-left-radius:16px 14px}
+#phone .msg.me:after{left:auto;right:-10px;border-bottom-right-radius:0;border-bottom-left-radius:10px}
+#phone .msg.note{background:rgba(58,58,60,.95);border-radius:14px!important;align-self:stretch;max-width:100%;margin:0}
+#phone .msg.typing{background:#26252a;font-style:normal}
+#phone .hint{color:#1f4d2e;background:#eff1ed;border:3px solid #1f4d2e;padding:6px 14px;font-weight:800;margin-top:14px}
+
+/* име, потпис, рестарт, лепеза од пари */
+.nmerr{min-height:20px;color:#b3122a;font-weight:800;font-size:14px;margin-top:4px;text-align:center}
+#nm.bad{border-image-source:var(--frH)}
+.panel.shake{animation:shk .35s steps(4)}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.credit{color:var(--fill);opacity:.7;font-size:12px;font-weight:700;margin:6px 0 0;letter-spacing:.02em}
+#restart{pointer-events:auto;cursor:pointer;font:inherit;color:var(--ink)}
+.fan{position:absolute;left:60%;top:56%;width:46%;height:34%;z-index:3;pointer-events:none;animation:fanUp .6s steps(4) both}
+.fan i{position:absolute;left:31%;bottom:0;width:38%;height:78%;background:#6fbf73;border:3px solid #1b1226;box-shadow:inset 0 0 0 3px #a8e0a0,inset 0 -6px 0 #4f9a55;transform-origin:50% 100%;transform:rotate(0);opacity:0;animation:fanOut .45s steps(5) forwards;display:grid;place-items:center;image-rendering:pixelated}
+.fan i b{font:clamp(6px,.7vw,9px)/1 var(--title);color:#1f4d2e;transform:rotate(-90deg)}
+@keyframes fanOut{0%{opacity:1;transform:rotate(0)}100%{opacity:1;transform:rotate(var(--a))}}
+@keyframes fanUp{0%{transform:translateY(25%)}100%{transform:none}}
+.dev-phone .credit{text-align:center;padding:0 16px}
+#confirm .btn.ghost,#cn{filter:none!important;text-shadow:none!important;box-shadow:none!important}
+#confirm #cn{border:12px solid transparent!important;border-image:var(--frH) 4 fill / 12px stretch!important;color:var(--ink)!important;padding:2px 10px}

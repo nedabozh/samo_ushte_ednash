@@ -1,0 +1,88 @@
+/* retro-theme.css — Ретро пиксел тема */
+/* ================= РЕТРО ПИКСЕЛ ТЕМА ================= */
+:root{--title:"Press Start 2P",monospace;--rd:"Nunito","Rubik",system-ui,sans-serif;--px:var(--rd)}
+body{font-family:var(--rd)}
+#stage{border-radius:0;box-shadow:0 0 0 6px #1b1226,0 0 0 12px #5a4a7a,0 0 0 16px #1b1226,0 30px 80px rgba(0,0,0,.6)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.13) 2px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.35))}
+#bg img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.ch{bottom:24%;height:60%;aspect-ratio:32/48;filter:none;animation:breathe 1.1s steps(1) infinite}
+.ch img{height:100%;width:100%;image-rendering:pixelated;display:block;position:relative;z-index:1}
+.ch::after{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:5%;background:rgba(0,0,0,.4);border-radius:50%}
+@keyframes breathe{0%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-1.1%)}}
+.pill{border-radius:0;background:#1b1226;border:3px solid #e9e1ff;box-shadow:3px 3px 0 #000;font:11px/1 var(--px);padding:8px 10px}
+#meter .bar{border-radius:0;height:12px;border:2px solid #e9e1ff;background:#000;width:120px}
+#meter .fill{background:linear-gradient(90deg,#ffd84f,#ff8a3d 50%,#ff4f6d)}
+#dlg{border-radius:0;background:#1b1430;border:4px solid #f3eefc;box-shadow:0 0 0 4px #1b1226,inset 0 0 0 4px #3b2d5e,8px 8px 0 rgba(0,0,0,.5);font-family:var(--rd);font-size:clamp(15px,1.9vw,23px);line-height:1.45;padding:26px 30px 20px}
+#dlg .who{border-radius:0;font:clamp(9px,1vw,12px)/1 var(--px);padding:8px 12px;top:-20px;border:3px solid #1b1226;box-shadow:3px 3px 0 #000}
+#dlg .more{font:10px var(--px);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#choices{background:rgba(10,6,20,.6)}
+#choices .q{font-family:var(--px);font-size:11px}
+#choices button{border-radius:0;font-family:var(--rd);font-size:clamp(14px,1.75vw,20px);border:4px solid #e9e1ff;background:#1b1430;box-shadow:0 0 0 3px #1b1226,6px 6px 0 #000;transition:none}
+#choices button:hover,#choices button:focus-visible{background:#3b2d5e;border-color:#ffd84f;transform:none;color:#ffd84f}
+#choices button b{font:12px var(--px);color:#ffd84f}
+#choices button:hover b::before,#choices button:focus-visible b::before{content:"▶ "}
+.card{border-radius:0;background:#1b1430;color:#f3eefc;border:4px solid #f3eefc;box-shadow:0 0 0 4px #1b1226,10px 10px 0 #000}
+.card h3{font:clamp(13px,1.7vw,19px)/1.5 var(--px);color:#ffd84f}
+.card p{font-family:var(--rd)}
+.badge{border-radius:0;font:8px/1.6 var(--px);background:#ffd84f;color:#3a2400}
+.btn{border-radius:0;font:12px/1 var(--px);padding:14px 18px;border:3px solid #1b1226;box-shadow:4px 4px 0 #000}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn.ghost{color:#f3eefc;border-color:#f3eefc}
+.help{border-radius:0;background:#10301f;border:3px solid #7be495;color:#e9ffe9}
+.help a{color:#7be495}
+#setup,#end{background:#120b22 repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,79,163,.07) 22px 24px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(62,230,255,.06) 22px 24px)}
+#setup h1,#title h2{font-family:var(--px);font-weight:400;font-size:clamp(20px,3.4vw,42px);line-height:1.35;color:#fff;text-shadow:4px 4px 0 #ff4fa3,8px 8px 0 #000}
+#setup .sub{font-family:var(--rd);font-size:17px}
+label.l{font:10px/2 var(--px)}
+#title .n{font:12px var(--px);color:#3ee6ff}
+#title{background:#0b0716}
+.hint{font:9px/1.6 var(--px);animation:blink 1.2s steps(1) infinite}
+.opt{border-radius:0;font:11px/1 var(--px);padding:12px 14px;box-shadow:3px 3px 0 #000;border:3px solid #e9e1ff}
+.opt.on{background:#ff4fa3;color:#1b1226;border-color:#fff}
+#nm{border-radius:0;font-family:var(--rd);font-size:20px;border:3px solid #e9e1ff;background:#000;box-shadow:3px 3px 0 #000}
+.machine{border-radius:0;box-shadow:0 0 0 4px #1b1226,0 0 30px #ff4fa388,10px 10px 0 #000}
+.machine h4{font:clamp(13px,1.8vw,20px)/1.4 var(--px)}
+.sl-info,#slmsg{font:11px/1.6 var(--px)}
+.reel{border-radius:0;border:4px solid #1b1226;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.ph{border-radius:0;border:6px solid #e9e1ff;box-shadow:0 0 0 4px #1b1226,8px 8px 0 #000;background:#0b0b14}
+.ph .hd{font:10px var(--px)}
+.msg{border-radius:0;font-family:var(--rd);border:2px solid rgba(255,255,255,.15)}
+.nb{border-radius:0;font-family:var(--rd);box-shadow:0 0 0 4px #1b1226,10px 10px 0 #000}
+.tst{border-radius:0;font:9px/1.5 var(--px);border:2px solid #e9e1ff;border-left:6px solid var(--acc)}
+.tst.g{border-left-color:var(--good)}
+#black p{font-family:var(--rd)}
+
+/* ---- читлив фонт + бар за нагон ---- */
+#setup h1,#title h2{font-family:var(--title)}
+.machine h4{font-family:var(--title)}
+body,#dlg,#choices button,.card p,.msg,.nb,#black p,#setup .sub{font-family:var(--rd)}
+#dlg{font-size:clamp(16px,2vw,23px);font-weight:600;line-height:1.5}
+#dlg .who{font:800 clamp(13px,1.4vw,17px)/1 var(--rd);padding:7px 14px}
+#dlg .more{font:700 13px var(--rd)}
+#choices button{font-weight:700;font-size:clamp(15px,1.8vw,21px)}
+#choices button b{font:900 18px var(--rd)}
+#choices .q{font:700 16px var(--rd)}
+.pill{font:800 15px/1 var(--rd);padding:8px 12px}
+.card h3{font:900 clamp(18px,2.2vw,26px)/1.3 var(--rd)}
+.card p{font-size:clamp(15px,1.7vw,19px);font-weight:600}
+.badge{font:800 12px/1.6 var(--rd);padding:1px 8px}
+.btn{font:900 16px/1 var(--rd)}
+.opt{font:800 16px/1 var(--rd)}
+label.l{font:700 15px/2 var(--rd)}
+.hint{font:700 14px/1.6 var(--rd)}
+#title .n{font:800 18px var(--rd)}
+.sl-info,#slmsg{font:800 16px/1.5 var(--rd)}
+.ph .hd{font:700 13px var(--rd)}
+.tst{font:800 14px/1.4 var(--rd);padding:7px 12px}
+#black p{font-weight:600}
+#meter{display:flex;align-items:center;gap:8px;transition:border-color .3s}
+#meter .segs{display:inline-flex;gap:3px;padding:3px;background:#000;border:2px solid #4a3d66}
+#meter .segs i{display:block;width:11px;height:16px;background:#2a2238;transition:background .3s}
+#meter b{min-width:42px;text-align:right}
+#meter #alvl{font-size:13px;min-width:52px}
+#meter.up{animation:mUp .7s steps(2) 2}
+#meter.down{animation:mDown .9s ease}
+@keyframes mUp{0%,100%{transform:none}25%{transform:translateX(-4px);background:#4a1020}75%{transform:translateX(4px);background:#4a1020}}
+@keyframes mDown{0%{box-shadow:0 0 0 0 #7be495,3px 3px 0 #000}50%{box-shadow:0 0 18px 6px #7be495,3px 3px 0 #000}100%{box-shadow:3px 3px 0 #000}}
+

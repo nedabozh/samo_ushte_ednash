@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Само уште еднаш</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;600;700;800;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud-dialog.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/setup-end.css">
+<link rel="stylesheet" href="css/retro-theme.css">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/lucky-fruit.css">
+<link rel="stylesheet" href="css/devices.css">
+</head>
+<body>
+<div id="wrap">
+ <div id="stage">
+  <div id="bg"></div>
+  <div id="chars"></div>
+  <div id="hud" style="display:none">
+   <span class="pill" id="money">💰 0 ден.</span>
+   <span class="pill" id="meter"><span>Зависност</span><span class="segs" id="segs"></span><b id="anum">0/10</b><span id="alvl">ниска</span></span>
+   <span class="pill" id="chap"></span>
+   <button class="pill" id="mute" title="Звук">🔊</button>
+   <button class="pill" id="restart" title="Почни од почеток">⟲</button>
+  </div>
+  <div id="toast"></div>
+  <div id="dlg"><span class="who" id="who"></span><span class="q q1"></span><span class="q q2"></span><div id="txt"></div><span class="more">▼</span><div id="tail"></div></div>
+  <div id="choices"></div>
+  <div class="ov" id="black"><p></p></div>
+  <div class="ov" id="title"><div class="n"></div><h2></h2><div class="hint">клик за продолжување</div></div>
+  <div class="ov" id="fact"></div>
+  <div class="ov" id="phone"><div class="ph"></div><div class="hint">клик за продолжување</div></div>
+  <div class="ov" id="notebook"><div class="nb"></div><div class="hint">клик за продолжување</div></div>
+  <div class="ov" id="slots"></div>
+  <div class="ov" id="confirm"></div>
+  <div class="ov" id="end"></div>
+  <div class="ov" id="setup" style="display:flex"><div class="menuwrap">
+   <img class="msp l" id="mspL" alt=""><img class="msp r" id="mspR" alt="">
+   <h1>САМО УШТЕ<br>ЕДНАШ</h1>
+   <p class="tag">Интерактивна приказна за коцкањето меѓу младите</p>
+   <div class="panel">
+    <label class="l" for="nm">Како се викаш?</label>
+    <input id="nm" maxlength="14" placeholder="Твоето име" autocomplete="off" lang="mk">
+    <div class="nmerr" id="nmerr"></div>
+    <label class="l">Твојот лик е</label>
+    <div class="row" id="gsel"><button class="opt on" data-v="m">Момче</button><button class="opt" data-v="f">Девојче</button></div>
+    <button class="btn big" id="startBtn">▶ НОВА ИГРА</button>
+   </div>
+   <p class="hint" id="mhint">Space / Enter = продолжи · 1–3 = избор · Ликовите и ситуациите се измислени</p>
+   <p class="credit">© 2026 · Направено од Неда Божиноска и Софија Ставрова</p>
+  </div>
+  </div>
+ </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/story-helpers.js"></script>
+<script src="js/chapter1.js"></script>
+<script src="js/chapter2.js"></script>
+<script src="js/chapter3.js"></script>
+<script src="js/chapter4.js"></script>
+<script src="js/endings.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/device.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
