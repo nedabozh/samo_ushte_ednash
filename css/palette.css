@@ -1,5 +1,4 @@
-/* palette.css — Палета и пикселски рамки */
-/* ================= ПАЛЕТА · ПИКСЕЛ РАМКИ ================= */
+/*Палета и пикселски рамки */
 body{background:var(--page)}
 #stage{box-shadow:0 0 0 6px var(--line),0 0 0 12px var(--acc),0 0 0 16px var(--line),0 30px 80px rgba(0,0,0,.6)}
 .pill{border:12px solid transparent;border-image:var(--fr) 4 fill / 12px stretch;background:none;box-shadow:none;color:var(--ink);padding:0 6px;filter:drop-shadow(3px 3px 0 var(--shadow))}
