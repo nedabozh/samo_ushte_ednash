@@ -1,5 +1,4 @@
-/* characters.js — Ликови: пиксел спрајтови */
-/* ================= ЛИКОВИ – пиксел спрајтови 32×48 (чиби, ретро) ================= */
+/* Ликови*/
 const CH={
  stefan:{skin:'#f0bf96',hair:'#7a4424',eye:'#3c8a5a',style:'messy',outfit:'hoodie',c1:'#2f5fd0',c2:'#f2f2f2',pants:'#2b3350',shoe:'#f2f2f2'},
  maja:{skin:'#f6cfae',hair:'#5a2e1a',eye:'#2f7a4a',style:'long',outfit:'cardigan',c1:'#2e9a70',c2:'#f4efe6',pants:'#3a3550',shoe:'#f4f4f4',lip:'#d4707a',fem:1,earrings:1},
