@@ -1,5 +1,3 @@
-/* device.js — Детекција на уред (лаптоп / таблет / телефон) */
-/* ================= УРЕД: лаптоп / таблет / телефон ================= */ 
 let DEV='desktop'; 
 function detectDev(){const c=matchMedia('(pointer:coarse)').matches,m=Math.min(innerWidth,innerHeight);if(c)return m<600?'phone':'tablet';return innerWidth<620?'phone':innerWidth<1000&&innerHeight>innerWidth?'tablet':'desktop'} 
 function setDev(d){DEV=d;document.body.classList.remove('dev-desktop','dev-tablet','dev-phone');document.body.classList.add('dev-'+d); 
