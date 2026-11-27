@@ -1,5 +1,4 @@
-/* backgrounds.js — Позадини (SVG сцени) */
-/* ================= ПОЗАДИНИ (SVG сцени 1600×900) ================= */
+/* Позадини  */
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
@@ -15,7 +14,7 @@ const tree=(x,y,s,c1,c2)=>R(x-9*s,y-120*s,18*s,120*s,'#6b4a30')+C(x,y-170*s,70*s
 const clouds=()=>[[220,140,1],[760,90,.8],[1240,170,1.1]].map(([x,y,s])=>`<g opacity=".85" fill="#fff">${E(x,y,90*s,30*s,'#fff')+C(x-30*s,y-18*s,36*s,'#fff')+C(x+26*s,y-24*s,44*s,'#fff')}</g>`).join('');
 const winGrid=(x,y,cols,rows,w,h,gx,gy,seed,eve)=>rep(rows,r=>rep(cols,c=>{const lit=eve&&rnd(seed+r*7+c)<.55;return R(x+c*(w+gx),y+r*(h+gy),w,h,lit?'#ffd98a':(eve?'#2a2d4f':'#9cc6e6'),lit?'opacity=".95"':'')+R(x+c*(w+gx),y+r*(h+gy)+h-6,w,6,'rgba(0,0,0,.15)')}));
 
-/* --- улица со кладилницата --- */
+/*  улица со кладилницата */
 function street(eve){
  const sky=eve?['#1d2154','#6b3a77','#f2896a']:['#6fbaff','#b9e0ff','#ffeacc'];
  let s=R(0,0,1600,900,'url(#sk)');
@@ -24,7 +23,7 @@ function street(eve){
  const B=[[-20,300,420,'#c98f6a'],[280,340,380,'#7e8fa8'],[620,440,330,'#5c4a73'],[1060,300,460,'#b9a27a'],[1360,280,400,'#8a9aa0']];
  B.forEach(([x,w,h,c],i)=>{s+=R(x,700-h,w,h,c)+R(x,700-h,w,14,'rgba(0,0,0,.18)')+R(x+w-24,700-h,24,h,'rgba(0,0,0,.12)');
   if(i!==2)s+=winGrid(x+26,700-h+40,Math.floor((w-40)/64),Math.floor((h-200)/80),42,52,22,28,i*31,eve)});
- // пицерија (лево до кладилницата)
+ // пицерија 
  s+=R(300,560,300,140,'#3b2a22')+rep(8,i=>PL(`${300+i*37.5},540 ${337.5+i*37.5},540 ${337.5+i*37.5},590 ${300+i*37.5},590`,i%2?'#fff':'#d43b3b'))+R(320,600,260,90,eve?'#ffcf8a':'#e9d9b8','opacity=".85"')+R(330,496,240,40,'#2b1a12','rx="6"')+TX(450,526,'ПИЦЕРИЈА',26,'#ffd98a','text-anchor="middle" font-weight="800"');
  // кладилница
  s+=R(640,410,400,200,'#3d2f52')+winGrid(660,420,5,1,60,70,18,0,77,eve)+R(630,600,420,100,'#150c22')+R(660,615,250,75,'#2a1440')+R(660,615,250,75,'url(#neonGlass)')+R(930,615,90,85,'#0d0716')+C(1000,660,4,'#caa');
@@ -38,7 +37,7 @@ function street(eve){
  return SV(s,LG('sk',sky)+LG('neonGlass',['rgba(255,79,163,.35)','rgba(62,230,255,.2)'],0)+RG('pink','#ff4fa3',.5)+RG('lamp','#ffd98a',.7));
 }
 
-/* --- училиште однадвор --- */
+/* училиште однадвор */
 function school(warm){
  const sky=warm?['#ff9f7a','#ffcf9e','#ffe9c8']:['#78c2ff','#bfe5ff','#f2faff'];
  let s=R(0,0,1600,900,'url(#sk)')+(warm?C(1400,300,90,'#fff1c4','opacity=".8"'):clouds());
@@ -54,7 +53,7 @@ function school(warm){
  return SV(s,LG('sk',sky));
 }
 
-/* --- училница (сончева, топла) --- */
+/* училница  */
 function classroom(dim){
  let s=R(0,0,1600,900,'#f4e3c3');
  s+=PL('0,0 1600,0 1460,96 140,96','#f6e1bd')+rep(9,i=>`<line x1="${i*200}" y1="0" x2="${140+i*165}" y2="96" stroke="#d9944f" stroke-width="5" opacity=".7"/>`)+R(140,92,1320,8,'#d9944f')+E(800,40,60,14,'#fff8e0');
@@ -83,7 +82,7 @@ function classroom(dim){
  return SV(s,LG('sun',['#fff6d6','#ffe3a0'])+LG('wood',['#d99b5e','#b8743e'])+`<radialGradient id="glow" cx=".45" cy=".55" r=".8"><stop offset="0" stop-color="#ffcf80" stop-opacity=".15"/><stop offset="1" stop-color="#7a3a10" stop-opacity=".18"/></radialGradient>`);
 }
 
-/* --- училишен ходник (перспектива) --- */
+/* училишен ходник  */
 function hallway(){
  const vx=800,vy=430,lx=560,rx=1040,ty=300,by=570;
  let s=PL(`0,0 1600,0 ${rx},${ty} ${lx},${ty}`,'#ece8df')+PL(`0,900 1600,900 ${rx},${by} ${lx},${by}`,'#c8c0b0')+PL(`0,0 ${lx},${ty} ${lx},${by} 0,900`,'#e2dccf')+PL(`1600,0 ${rx},${ty} ${rx},${by} 1600,900`,'#dad3c4');
@@ -100,20 +99,20 @@ function hallway(){
  return SV(s,RG('lt','#fff8d8',.5));
 }
 
-/* --- кладилница / казино (топол стил) --- */
+/*  кладилница  */
 function shop(){
  let s=R(0,0,1600,900,'#3d0b16');
  s+=rep(40,i=>R(i*40,110,20,470,'#5c1222')+R(i*40+19,110,2,470,'#c9963a','opacity=".35"'));
  s+=R(0,0,1600,112,'#170408')+rep(9,i=>R(i*190-20,0,150,104,'#22070c'))+R(0,104,1600,10,'#c9963a');
  s+=rep(7,i=>{const x=90+i*240;return E(x,250,90,110,'url(#warm)')+PL(`${x-26},230 ${x+26},230 ${x+34},262 ${x-34},262`,'#f6e2b8')+R(x-3,262,6,22,'#c9963a')});
  s+=R(0,560,1600,90,'#2a0e08')+R(0,556,1600,8,'#c9963a')+rep(16,i=>R(i*100+10,574,80,56,'#351309','stroke="#4a1e0e" stroke-width="3"'));
- // маркиза со сијалици
+
  s+=R(540,24,520,120,'#f3e2c0','stroke="#b3122a" stroke-width="12"')+rep(22,i=>C(552+i*23.5,30,5,'#ffe27a','filter="url(#nf)"')+C(552+i*23.5,138,5,'#ffe27a','filter="url(#nf)"'))+TX(800,102,CFG.shop,46,'#b3122a','text-anchor="middle" font-weight="800" textLength="460" lengthAdjust="spacingAndGlyphs"');
- // висечки дијаманти
+ 
  [[220,170,'7'],[1260,150,'777'],[1470,250,'BAR']].forEach(([x,y,t])=>s+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-70}" stroke="#c9963a" stroke-width="3"/><g transform="translate(${x} ${y}) rotate(45)">${R(-55,-55,110,110,'#f6e9cc','stroke="#b3122a" stroke-width="10"')}</g>`+TX(x,y+14,t,t.length>1?30:52,'#b3122a','text-anchor="middle" font-weight="800"'));
  // ТВ со коефициенти
  s+=R(1180,300,380,210,'#0a0a10','stroke="#c9963a" stroke-width="6"')+R(1194,314,352,182,'#06263a')+TX(1210,346,'КОЕФИЦИЕНТИ',22,'#3ee6ff','font-weight="700"')+[['ВАРДАР','2.40'],['МАН. ЈУН.','1.85'],['БАРСЕЛОНА','1.55'],['РАБОТНИЧКИ','2.10']].map(([a,b],i)=>R(1204,360+i*32,332,26,i%2?'#0b3350':'#0d3c5c')+TX(1214,380+i*32,a,18,'#d9f6ff')+TX(1526,380+i*32,b,19,i?'#9ff':'#ffd84f','text-anchor="end" font-weight="700"')).join('');
- // слот машини (перспектива: големи лево → мали десно)
+ // слот машини 
  const machine=(x,k)=>{const w=250*k,h=560*k,yb=770,t=yb-h;const U=v=>v*k;
   return E(x+w/2,t+h*.45,w*.9,h*.6,'url(#mglow)')+
   `<path d="M${x} ${yb}L${x} ${t+U(70)}Q${x} ${t} ${x+w/2} ${t}Q${x+w} ${t} ${x+w} ${t+U(70)}L${x+w} ${yb}Z" fill="#17121c" stroke="#d9a441" stroke-width="${U(6)}"/>`+
@@ -125,11 +124,10 @@ function shop(){
   R(x,t+U(440),w,h-U(440),'#0e0b12')+R(x,t+U(440),w,U(8),'#d9a441')+R(x+w/2-U(40),t+U(470),U(80),U(30),'#2a2230','rx="'+U(4)+'"')+
   R(x+U(10),t+U(80),U(6),h-U(140),'#fff','opacity=".12"');};
  [40,255,470,685,900].forEach(x=>s+=machine(x,.74));
- // теписон
+ 
  s+=R(0,650,1600,250,'url(#carpet)')+PL('0,650 1600,650 1600,700 0,760','#000','opacity=".25"');
- // столчиња од црвен кадифе
+ 
  [[132,.85],[562,.85],[992,.85]].forEach(([x,k])=>s+=E(x,872-(1-k)*120,70*k,14*k,'#000','opacity=".4"')+R(x-6*k,770-(1-k)*120,12*k,100*k,'#c9c9cf')+E(x,770-(1-k)*120,80*k,26*k,'#8e1424')+E(x,762-(1-k)*120,74*k,18*k,'#b32035')+E(x-20*k,758-(1-k)*120,30*k,6*k,'#e5576a','opacity=".6"')+R(x-50*k,690-(1-k)*120,100*k,60*k,'#8e1424','rx="'+20*k+'"')+R(x-40*k,698-(1-k)*120,80*k,10*k,'#c23a4c','rx="5"'));
- // шанк на касата (десно)
  s+=R(1180,600,420,170,'#4a1e0e')+R(1180,594,420,16,'#c9963a')+rep(5,i=>R(1200+i*80,630,60,120,'#3a1509','stroke="#5a2a14" stroke-width="3"'));
  s+=R(0,0,1600,900,'url(#vig)');
  return SV(s,RG('warm','#ffcf7a',.55)+RG('mglow','#ff9d3a',.28)+`<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>`+
@@ -137,7 +135,7 @@ function shop(){
   `<pattern id="carpet" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#4a0d18"/><path d="M45 8L82 45L45 82L8 45Z" fill="none" stroke="#c9963a" stroke-width="3" opacity=".6"/><circle cx="45" cy="45" r="9" fill="#7a1a2a"/><circle cx="0" cy="0" r="6" fill="#c9963a" opacity=".5"/><circle cx="90" cy="90" r="6" fill="#c9963a" opacity=".5"/></pattern>`);
 }
 
-/* --- соба на МС (пријатна, аниме-стил) --- */
+/*  соба на МС  */
 function bedroom(v){
  const night=v==='night'||v==='mess';
  const sky={night:['#0c1430','#283a70'],mess:['#0c1430','#283a70'],dawn:['#5a3f88','#ff9a6b','#ffd890'],morning:['#a8dcff','#eef9ff'],grey:['#a3a8b0','#d2d5da']}[v];
@@ -170,7 +168,7 @@ function bedroom(v){
  // под
  s+=PL('0,900 270,700 1370,700 1600,900','#e6b47a')+rep(8,i=>`<line x1="${270+i*157}" y1="700" x2="${-200+i*290}" y2="900" stroke="#c9935a" stroke-width="2" opacity=".5"/>`);
  if(mess)s+=rep(7,i=>`<g transform="translate(${450+rnd(i)*700},${800+rnd(i+3)*80}) rotate(${rnd(i+7)*80-40})">${R(-24,-15,48,30,'#f6f2e6')+R(-18,-7,30,3,'#99a')+R(-18,1,22,3,'#99a')}</g>`)+R(1080,790,30,52,'#d63031','rx="8"')+R(1120,808,30,52,'#2d98da','rx="8" transform="rotate(70 1135 834)"')+E(260,850,130,30,'#6c5ce7')+E(240,836,80,20,'#8a7cf0')+R(620,602,60,8,'#fff','transform="rotate(-6 650 606)"');
- // осветлување по варијанта
+ // осветлување
  if(night)s+=R(0,0,1600,900,'#0f1a4a','opacity=".62"')+E(1520,520,160,140,'url(#lampw)')+E(900,430,120,100,'url(#lampw)');
  if(v==='dawn')s+=R(0,0,1600,900,'url(#dawn)');
  if(v==='morning')s+=PL('578,138 1042,138 1300,900 300,900','#fff4c8','opacity=".16"');
@@ -178,7 +176,7 @@ function bedroom(v){
  return SV(s,LG('sky',sky)+RG('lampw','#ffcf7a',.55)+RG('none','#000',0)+`<linearGradient id="dawn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a4f" stop-opacity=".25"/><stop offset="1" stop-color="#3a2a6a" stop-opacity=".35"/></linearGradient>`);
 }
 
-/* --- кујна (бели плакари, нежно розово светло) --- */
+/* кујна  */
 function kitchen(morning){
  let s=R(0,0,1600,900,'#ecd7cf');
  s+=R(0,0,1600,270,'#f7f0ed')+rep(10,i=>R(i*160+4,10,152,250,'#fbf6f3','stroke="#e2d6d0" stroke-width="3"')+R(i*160+(i%2?20:132),120,6,50,'#8a7f80'))+R(0,262,1600,10,'#e4d6cf')+R(0,272,1600,30,'#dcc4ba','opacity=".6"');
@@ -193,11 +191,11 @@ function kitchen(morning){
  s+=E(890,486,100,12,'#8a8088')+`<path d="M880 486L880 400Q880 380 900 380L930 380Q944 380 944 396" stroke="#b9b1b6" stroke-width="10" fill="none"/>`;
  s+=R(990,410,110,62,'none','stroke="#b9b1b6" stroke-width="5"')+rep(4,i=>E(1010+i*24,430,10,26,'#fff','stroke="#ddd" stroke-width="2"'));
  s+=R(1160,464,170,10,'#333')+R(1190,410,110,56,'#d9433a','rx="10"')+R(1180,404,130,14,'#c0392b','rx="6"')+R(1300,420,28,8,'#c0392b');
- // фурна-колона
+ 
  s+=R(1370,140,230,640,'#efe4df')+R(1384,180,202,130,'#3a3236','rx="6"')+R(1396,192,178,106,'#5a5258','rx="4"')+R(1384,330,202,200,'#3a3236','rx="6"')+R(1400,350,170,140,'#4a4248','rx="4"')+R(1400,500,170,8,'#8a7f80')+R(1384,560,202,200,'#fbf6f3','stroke="#e2d6d0" stroke-width="3"');
- // под
+ 
  s+=R(0,776,1600,124,'url(#wood)')+rep(9,i=>R(i*190,776,3,124,'#8a5a3a','opacity=".4"'))+R(0,776,1600,6,'#7a4a2a','opacity=".5"');
- // светло
+ 
  s+=R(0,0,1600,900,'url(#pink)');
  if(morning)s+=PL('792,312 998,312 1200,900 500,900','#fff2e0','opacity=".18"');
  else s+=R(0,0,1600,900,'#2a2048','opacity=".28"')+rep(5,i=>E(620+i*160,300,90,40,'url(#ucl)'));
@@ -206,7 +204,7 @@ function kitchen(morning){
   `<pattern id="marble" width="60" height="34" patternUnits="userSpaceOnUse"><rect width="60" height="34" fill="#3a3034"/><circle cx="10" cy="8" r="2" fill="#8a7a80"/><circle cx="40" cy="20" r="1.6" fill="#a8989e"/><circle cx="25" cy="28" r="1.4" fill="#6a5a60"/><path d="M0 18Q20 10 60 22" stroke="#5a4a50" stroke-width="1.5" fill="none"/></pattern>`);
 }
 
-/* --- ходник дома ноќе, врата од спалната --- */
+/*  врата од спалната */
 function hallNight(){
  let s=R(0,0,1600,900,'#151a33')+R(0,0,1600,900,'url(#moon)');
  s+=rep(3,i=>R(150+i*150,240+(i%2)*40,110,90,'#2a2f4f','stroke="#3b416a" stroke-width="6"'));
@@ -220,7 +218,7 @@ function hallNight(){
  return SV(s,RG('moon','#7a8bd6',.12)+LG('beam',['rgba(170,190,255,.25)','rgba(170,190,255,.05)'])+RG('nl','#ffd98a',.35));
 }
 
-/* --- тоалет, огледало --- */
+/* тоалет, огледало */
 function bathroom(){
  let s=R(0,0,1600,900,'url(#bt)');
  s+=R(540,70,520,30,'#f6fbff','rx="10" filter="url(#nf)"')+E(800,110,420,160,'url(#fl)');
@@ -231,7 +229,7 @@ function bathroom(){
  return SV(s,LG('mir',['#dff0f4','#a9c4cb'])+RG('fl','#ffffff',.35)+`<pattern id="bt" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#cfe2e6"/><rect width="64" height="64" fill="none" stroke="#b5ccd1" stroke-width="3"/></pattern>`);
 }
 
-/* --- канцеларија на директорката --- */
+/* канцеларија на директорката  */
 function office(){
  let s=R(0,0,1600,900,'#e6dcc6')+R(0,470,1600,260,'url(#panel)');
  s+=R(60,90,380,520,'#5a3c25')+rep(4,r=>R(76,110+r*125,348,10,'#3d2817')+rep(9,c=>R(86+c*36,110+r*125-80-(c*13%25),26,80+(c*13%25),['#a33','#36a','#ca3','#3a6','#835','#c63','#2a8','#669','#a56'][(c+r)%9])));
@@ -244,7 +242,7 @@ function office(){
  return SV(s,LG('panel',['#8a6a46','#6b4f33'])+LG('sky',['#8fd0ff','#e8f6ff']));
 }
 
-/* --- парк --- */
+/*  парк  */
 function park(){
  let s=R(0,0,1600,900,'url(#sk)')+clouds();
  s+=rep(14,i=>{const w=60+rnd(i)*80,h=60+rnd(i+4)*120;return R(i*120,520-h,w,h,'#b7cbe0')});
