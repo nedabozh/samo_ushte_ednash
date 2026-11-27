@@ -1,4 +1,3 @@
-/* main.js — Старт на играта, внес на име, продолжување */
 $('mspR').src=spr('maja','smile');
 const CYR=/[^\u0400-\u04FF\s\-]/g;
 const nmErr=t=>{$('nmerr').textContent=t||'';$('nm').classList.toggle('bad',!!t)};
