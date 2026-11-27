@@ -1,5 +1,4 @@
-/* devices.css — Прилагодување за лаптоп / таблет / телефон */
-/* ================= ПРИЛАГОДУВАЊЕ ЗА УРЕДИ ================= */
+/* Прилагодување за лаптоп / таблет / телефон */
 #bg img{object-fit:cover;object-position:center}
 body.dev-tablet,body.dev-phone{display:block;overflow:hidden}
 body.dev-tablet #wrap,body.dev-phone #wrap{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto}
@@ -66,7 +65,7 @@ body.dev-tablet #hud,body.dev-phone #hud{top:max(10px,env(safe-area-inset-top))}
 #black,#black p{color:#fff!important}
 #meter #alvl{font-weight:900}
 
-/* телефон: темнозелена рамка + iMessage меурчиња (iOS dark) */
+/* телефон: темнозелена рамка + iMessage меурчиња*/
 #phone .ph{position:relative;z-index:0;border:7px solid #1f4d2e!important;border-image:none!important;border-radius:38px!important;background:#000!important;box-shadow:0 0 0 3px #0f2a18,8px 8px 0 rgba(0,0,0,.6)!important;padding:34px 12px 14px;gap:6px}
 #phone .ph:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:16px;border-radius:10px;background:#111}
 #phone .ph .hd{color:#fff;font:600 13px/1 -apple-system,"SF Pro Text","Nunito",sans-serif;margin-bottom:8px}
