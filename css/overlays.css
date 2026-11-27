@@ -1,4 +1,3 @@
-/* overlays.css — Прекривки: наслов, факт, телефон, тетратка, слотови, потврда */
 /* overlays */
 .ov{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:6%}
 #black{background:#000;cursor:pointer}
