@@ -1,14 +1,12 @@
-/* engine.js — Енџин: зачувување, дијалози, избори, прекривки */
-/* ================= ЕНЏИН ================= */
 let Q=[],typing=null,full='',waiting=false,lock=false;
-/* --- зачувување: по refresh играта продолжува од истото место --- */
+
 const SKEY='sue_save_v1';
 let STEP=0,FF=null,PC=0,SAVE={picks:[]};
 const skipping=()=>FF!==null&&STEP+1<FF;
 function store(){try{localStorage.setItem(SKEY,JSON.stringify({name:S.name,gender:S.gender,parent:S.parent,picks:SAVE.picks,step:STEP}))}catch(e){}}
 function clearSave(){try{localStorage.removeItem(SKEY)}catch(e){}}
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');return d&&d.name&&Array.isArray(d.picks)&&d.step>0?d:null}catch(e){return null}}
-/* секој чекор што го гледа играчот: при враќање се прескокнува тивко */
+
 function gate(skipFn){if(skipping()){STEP++;skipFn();return true}STEP++;if(FF!==null&&STEP>=FF){FF=null;muted=muteWas}store();return false}
 let muteWas=false;
 function run(steps){Q=steps.concat(Q);next()}
