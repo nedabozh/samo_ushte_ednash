@@ -1,5 +1,3 @@
-/* minigames.js — Мини игра: слот машина + анимација со пари */
-/* ---------- мини игра: слот машина (сценарио: 5 вртења × 200) ---------- */
 function slots(){
  hideDlg();const o=$('slots');const R=[['🍒','🍒','🍋'],['🍉','🍉','🍇'],['🍇','🍋','🍇'],['🍒','🍒','🍒'],['🍋','🍉','🍇']];const SY=['🍒','🍋','🍇','🍉','🍊'];
  let k=0,busy=false;
@@ -29,7 +27,7 @@ function slots(){
  $('spin').focus();
 }
 
-/* ---------- анимација: Стефан ги раширува парите како лепеза ---------- */
+
 function moneyFan(id){const i=CUR.findIndex(c=>c.id===id);const el=document.querySelectorAll('#chars .ch')[i];if(!el)return;
  const f=document.createElement('div');f.className='fan';
  f.innerHTML=[-48,-24,0,24,48].map((a,k)=>`<i style="--a:${a}deg;animation-delay:${.15+k*.12}s"><b>100</b></i>`).join('');
