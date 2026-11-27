@@ -1,5 +1,4 @@
-/* retro-theme.css — Ретро пиксел тема */
-/* ================= РЕТРО ПИКСЕЛ ТЕМА ================= */
+/* Тема и дизајн */
 :root{--title:"Press Start 2P",monospace;--rd:"Nunito","Rubik",system-ui,sans-serif;--px:var(--rd)}
 body{font-family:var(--rd)}
 #stage{border-radius:0;box-shadow:0 0 0 6px #1b1226,0 0 0 12px #5a4a7a,0 0 0 16px #1b1226,0 30px 80px rgba(0,0,0,.6)}
@@ -53,7 +52,7 @@ label.l{font:10px/2 var(--px)}
 .tst.g{border-left-color:var(--good)}
 #black p{font-family:var(--rd)}
 
-/* ---- читлив фонт + бар за нагон ---- */
+/*читлив фонт и бар за зависност*/
 #setup h1,#title h2{font-family:var(--title)}
 .machine h4{font-family:var(--title)}
 body,#dlg,#choices button,.card p,.msg,.nb,#black p,#setup .sub{font-family:var(--rd)}
