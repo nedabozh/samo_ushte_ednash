@@ -1,5 +1,3 @@
-/* chapter1.js — Поглавје 1 */
-/* ================= ПОГЛАВЈЕ 1 ================= */
 const ch1=()=>[
  {title:'Поглавје 1',sub:'Лесни пари',do:()=>{$('hud').style.display='flex';hud()}},
  {bg:'street',chars:['stefan:grin']},
