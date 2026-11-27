@@ -1,5 +1,4 @@
-/* endings.js — Поглавје 5 и краеви */
-/* ================= ПОГЛАВЈЕ 5 – КРАЕВИ ================= */
+/* Поглавје 5 и краеви */
 function whichEnd(){
  const f=S.f,honestParent=!f.stole||f.confessed;
  if(f.final==='delete'&&honestParent&&f.maja==='all'&&f.pr>=2)return 'A';
