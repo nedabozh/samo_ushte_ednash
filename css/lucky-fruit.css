@@ -1,5 +1,4 @@
-/* lucky-fruit.css — Мини игра: Lucky Fruit */
-/* LUCKY FRUIT */
+
 #slots{background:rgba(40,4,10,.78)}
 .slot{position:relative;width:min(500px,56%);background:linear-gradient(#d8222f,#8c0f1b);border:6px solid #f6c94a;box-shadow:0 0 0 6px #3a0a10,0 0 40px #ff3a3a88,12px 12px 0 #000;padding:0 22px 18px;text-align:center}
 .sl-top{margin:0 -22px 12px;background:#a5101e;border-bottom:6px solid #f6c94a;padding:8px 0 6px}
